@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ko</string>
+	</array>
+	<key>CFBundleDisplayName</key>
+	<string>가닥</string>
+	<key>CFBundleName</key>
+	<string>가닥</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMultipleInstancesProhibited</key>
+	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>맥 캘린더와 Google 캘린더 일정을 업무 일정과 함께 보여 주고, 여기서 만든 일정을 저장합니다.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>고른 폴더의 업무 파일을 프로젝트별로 정리해 보여 줍니다.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>고른 폴더의 업무 파일을 프로젝트별로 정리해 보여 줍니다.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>슬랙에서 내려받은 파일을 찾아 스레드와 이어 줍니다.</string>
+</dict>
+</plist>

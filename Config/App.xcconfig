@@ -1,0 +1,24 @@
+PRODUCT_NAME = Gadak
+PRODUCT_BUNDLE_IDENTIFIER = io.github.parkcheolryeon.gadak
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+
+MACOSX_DEPLOYMENT_TARGET = 26.0
+SWIFT_VERSION = 6.0
+SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
+SWIFT_TREAT_WARNINGS_AS_ERRORS = YES
+
+INFOPLIST_FILE = App/Info.plist
+CODE_SIGN_ENTITLEMENTS = App/Gadak.entitlements
+ENABLE_HARDENED_RUNTIME = YES
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+
+// 인증서가 없으면 이 맥에서만 도는 서명을 쓴다.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+
+// 디버거 연결 권한은 개발용 빌드에만 넣는다.
+CODE_SIGN_INJECT_BASE_ENTITLEMENTS[config=Release] = NO
+
+// 개인 서명 설정은 커밋하지 않는 Local.xcconfig에 둔다.
+#include? "Local.xcconfig"
