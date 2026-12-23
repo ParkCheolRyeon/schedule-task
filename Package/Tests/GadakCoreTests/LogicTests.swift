@@ -209,6 +209,11 @@ import Testing
         #expect(FileSeries.stacks(of: [file("a.txt", project: "1"), file("a.txt", project: "2")]).count == 2)
     }
 
+    @Test func 저절로_붙은_이름은_묶지_않는다() {
+        #expect(FileSeries.stacks(of: [file("image.png"), file("image.png"), file("스크린샷.png"), file("스크린샷.png")]).count == 4)
+        #expect(FileSeries.stacks(of: [file("안내서.xlsx"), file("안내서 (1).xlsx")]).count == 1)
+    }
+
     @Test(arguments: ["", ".", "v1", "_v2.xlsx", "999999.png", ".gitignore", "(1).txt", "파일"])
     func 이상한_이름도_안전하다(_ name: String) {
         #expect(FileSeries.stacks(of: [file(name)]).count == 1)

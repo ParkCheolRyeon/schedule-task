@@ -60,6 +60,19 @@ import Testing
         #expect(words.title == "워크숍")
     }
 
+    @Test func 설명서에_적은_예문() {
+        let projects = [Project(id: "p", name: "봄 행사 TF", dye: .ssuk)]
+        func parse(_ text: String) -> QuickEntry { QuickParser(calendar: Fixture.calendar, now: Fixture.now, projects: projects, defaultEventMinutes: 60).parse(text) }
+        let meeting = parse("내일 오후 3시 주간회의 1시간 #봄행사")
+        #expect(meeting.kind == .event && meeting.projectID == "p")
+        let review = parse("금요일까지 안내서 검토 R-19 !!!")
+        #expect(review.kind == .task && review.priority == .high)
+        let waiting = parse("@김하나 시안 전달 12/28")
+        #expect(waiting.kind == .task && waiting.ownerName == "김하나" && waiting.day == Fixture.date(2026, 12, 28))
+        let weekly = parse("매주 월요일 10시 주간회의")
+        #expect(weekly.kind == .event && weekly.recurrence != nil)
+    }
+
     @Test func 분으로_적은_길이() {
         let entry = parse("내일 오후 3시 회의 30분")
         #expect(entry.startAt == Fixture.date(2026, 12, 24, 15))

@@ -70,7 +70,7 @@ struct CommentBody: View {
                     .buttonStyle(SolidButtonStyle(kind: .primary))
                 }
             } else {
-                Text(SlackText.styled(comment.body)).style(.body).lineSpacing(3.5).lineLimit(lineLimit).textSelection(.enabled)
+                Text(SlackText.styled(shownText)).style(.body).lineSpacing(3.5).lineLimit(lineLimit).textSelection(.enabled)
                     .fixedSize(horizontal: false, vertical: lineLimit == nil).tint(Palette.accent)
             }
         }
@@ -78,6 +78,9 @@ struct CommentBody: View {
         .contentShape(.rect)
         .contextMenu { CommentMenu(comment: comment) { draft = comment.body; isEditing = true } }
     }
+
+    /// 몇 줄만 보여 줄 때는 빈 줄을 빼서 내용이 더 보이게 한다.
+    private var shownText: String { lineLimit == nil ? comment.body : comment.body.replacing(/\n\s*\n/, with: "\n").trimmingCharacters(in: .whitespacesAndNewlines) }
 }
 
 struct CommentMenu: View {

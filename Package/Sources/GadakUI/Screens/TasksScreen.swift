@@ -166,6 +166,7 @@ private struct TaskBoard: View {
                                     .background(Palette.surface, in: .rect(cornerRadius: Radius.block))
                                     .overlay { RoundedRectangle(cornerRadius: Radius.block).strokeBorder(Palette.line) }
                             }
+                            if status == .done, all.count > Self.doneLimit { Text("최근 \(Self.doneLimit)개만 보입니다.").style(.small, Palette.fainter).padding(6) }
                         }
                         .padding(1)
                     }
@@ -184,6 +185,7 @@ private struct TaskBoard: View {
                 }
             }
         }
+        .environment(\.hidesStatus, true)
         .padding(.horizontal, 20).padding(.bottom, 20)
     }
 }

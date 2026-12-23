@@ -89,6 +89,7 @@ struct DueLabel: View {
 struct TaskMeta: View {
     @Environment(AppModel.self) private var model
     @Environment(\.hiddenCode) private var hiddenCode
+    @Environment(\.hidesStatus) private var hidesStatus
     var task: TaskItem
     var showsProject = true
 
@@ -98,13 +99,14 @@ struct TaskMeta: View {
         let steps = model.index.checklist[task.id] ?? []
         let memos = model.index.comments[.task(task.id)]?.count ?? 0
         let slips = task.dueHistory.count
-        let isEmpty = (project == nil || !showsProject) && codes.isEmpty && task.isMine && steps.isEmpty && memos == 0 && slips == 0 && task.priority < .high && task.status != .doing
+        let isDoing = task.status == .doing && !hidesStatus
+        let isEmpty = (project == nil || !showsProject) && codes.isEmpty && task.isMine && steps.isEmpty && memos == 0 && slips == 0 && task.priority < .high && !isDoing
         if !isEmpty {
             FlowLayout(spacing: 6) {
                 if showsProject, let project { Text(project.name).style(.small, project.dye.color).lineLimit(1) }
                 ForEach(codes.prefix(3), id: \.self) { CodeChip(code: $0) }
                 if !task.isMine, !task.ownerName.isEmpty { Label(task.ownerName, systemImage: "person").labelStyle(TightLabelStyle()) }
-                if task.status == .doing { Label("진행 중", systemImage: "circle.lefthalf.filled").labelStyle(TightLabelStyle()) }
+                if isDoing { Label("진행 중", systemImage: "circle.lefthalf.filled").labelStyle(TightLabelStyle()) }
                 if task.priority == .high { Label("우선순위 높음", systemImage: "arrow.up").labelStyle(TightLabelStyle(color: Palette.ink)) }
                 if !steps.isEmpty { Label("\(steps.count(where: \.isDone))/\(steps.count)", systemImage: "checklist").labelStyle(TightLabelStyle()) }
                 if memos > 0 { Label("\(memos)", systemImage: "text.bubble").labelStyle(TightLabelStyle()) }

@@ -157,6 +157,7 @@ struct SectionTitle<Trailing: View>: View {
 
 extension EnvironmentValues {
     /// 묶음 제목에 이미 나온 코드. 줄마다 되풀이하지 않는다.
+    @Entry var hidesStatus = false
     @Entry var hiddenCode: String?
 }
 

@@ -40,6 +40,10 @@ public struct FileSeries: Equatable, Sendable {
         return (1...12).contains(month) && (1...31).contains(day)
     }
 
+    /// 메신저나 화면 캡처가 저절로 붙이는 이름. 같은 이름이어도 서로 다른 그림이다.
+    private static let automaticNames: Set<String> = ["image", "img", "photo", "video", "screenshot", "untitled", "clipboard", "이미지", "사진", "동영상", "스크린샷", "무제"]
+    private var isAutomaticName: Bool { version.isEmpty && Self.automaticNames.contains(title.lowercased()) }
+
     public var versionLabel: String? {
         version.isEmpty ? stamp : "v" + version.map(String.init).joined(separator: ".")
     }
@@ -63,7 +67,10 @@ public struct FileSeries: Equatable, Sendable {
 
     /// 프로젝트가 다르면 이름이 같아도 섞지 않는다. 최근에 바뀐 묶음이 앞에 온다.
     public static func stacks(of files: [FileItem]) -> [Stack] {
-        Dictionary(grouping: files) { "\($0.projectID ?? "-")|\(FileSeries(name: $0.name).key)" }
+        Dictionary(grouping: files) { file in
+            let series = FileSeries(name: file.name)
+            return series.isAutomaticName ? "file|\(file.id)" : "\(file.projectID ?? "-")|\(series.key)"
+        }
             .map { key, files in
                 let sorted = files.sorted(by: isNewer)
                 return Stack(id: key, title: FileSeries(name: sorted[0].name).title, files: sorted)
