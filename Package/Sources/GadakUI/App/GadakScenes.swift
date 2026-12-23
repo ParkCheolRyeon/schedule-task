@@ -163,8 +163,6 @@ struct GadakCommands: Commands {
 
 /// 어디서나 ⌃⌥Space로 여는 입력 패널. 쓰던 앱을 앞에 둔 채로 뜬다.
 public final class QuickPanel: NSPanel {
-    private var previousApp: NSRunningApplication?
-
     public init() {
         super.init(contentRect: NSRect(x: 0, y: 0, width: 620, height: 64), styleMask: [.nonactivatingPanel, .borderless, .fullSizeContentView], backing: .buffered, defer: true)
         level = .floating

@@ -330,7 +330,7 @@ struct CommitField: View {
     @FocusState private var isFocused: Bool
 
     var body: some View {
-        TextField(placeholder, text: $draft, prompt: .hint(placeholder), axis: axis)
+        TextField(placeholder, text: $draft, prompt: .hint(placeholder), axis: axis).accessibilityLabel(placeholder)
             .textFieldStyle(.plain)
             .focused($isFocused)
             .onAppear { draft = text }

@@ -16,7 +16,7 @@ struct TasksScreen: View {
         let tasks = self.tasks
         VStack(spacing: 0) {
             ScreenHeader(title: "할 일", subtitle: subtitle) {
-                TextField("거르기", text: $query, prompt: .hint("거르기")).fieldBox().frame(width: 130)
+                TextField("거르기", text: $query, prompt: .hint("거르기")).accessibilityLabel("거르기").fieldBox().frame(width: 130)
                 SegmentPicker(selection: $scope, options: [(.mine, "내 할 일"), (.important, "중요"), (.others, "기다리는 것")])
                 if mode == .list {
                     Picker("묶기", selection: $grouping) {

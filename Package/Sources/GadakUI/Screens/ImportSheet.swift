@@ -10,6 +10,7 @@ struct ImportSheet: View {
     @State private var chosen: Set<String> = []
     @State private var projectID: RecordID?
     @State private var showsOthers = true
+    @FocusState private var isFocused: Bool
 
     init(text: String = "", close: @escaping () -> Void) {
         self.close = close
@@ -28,7 +29,7 @@ struct ImportSheet: View {
             }
             .padding(18)
             HStack(spacing: 0) {
-                TextEditor(text: $text).font(TextStyle.body.font).scrollContentBackground(.hidden).padding(12)
+                TextEditor(text: $text).focused($isFocused).accessibilityLabel("공지 글").font(TextStyle.body.font).scrollContentBackground(.hidden).padding(12)
                     .background(Palette.sunken, in: .rect(cornerRadius: Radius.panel))
                     .overlay(alignment: .topLeading) {
                         if text.isEmpty {
@@ -55,6 +56,8 @@ struct ImportSheet: View {
             projectID = defaultProject
             if !text.isEmpty { parse() }
         }
+        // 열자마자 붙여 넣을 수 있게 한다.
+        .task { isFocused = true }
         .onChange(of: text, parse)
     }
 

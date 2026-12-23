@@ -11,7 +11,7 @@ struct ThreadsScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             ScreenHeader(title: "스레드", subtitle: subtitle) {
-                TextField("제목, 코드, 이름으로 거르기", text: $query, prompt: .hint("제목, 코드, 이름으로 거르기")).fieldBox().frame(width: 200)
+                TextField("제목, 코드, 이름으로 거르기", text: $query, prompt: .hint("제목, 코드, 이름으로 거르기")).accessibilityLabel("제목, 코드, 이름으로 거르기").fieldBox().frame(width: 200)
                 SegmentPicker(selection: $mode, options: [(.columns, "나란히"), (.flow, "흐름")])
                 Button("공지 글에서 가져오기") { model.overlay = .importMessage }.buttonStyle(SolidButtonStyle())
             }

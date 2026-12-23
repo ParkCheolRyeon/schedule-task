@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "GadakUI", targets: ["GadakUI"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/groue/GRDB.swift", from: "7.12.0")
+        .package(url: "https://github.com/groue/GRDB.swift", exact: "7.12.1")
     ],
     targets: [
         // 화면을 모르는 순수 로직: 모델, 저장, 파서, 스레드 상태 판단, 알림 계획, 슬랙 동기화

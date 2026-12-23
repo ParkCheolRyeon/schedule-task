@@ -137,7 +137,7 @@ struct EventEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            TextField("일정 이름", text: $draft.title, prompt: .hint("일정 이름"), axis: .vertical).textFieldStyle(.plain).font(TextStyle.title.font).focused($isTitleFocused)
+            TextField("일정 이름", text: $draft.title, prompt: .hint("일정 이름"), axis: .vertical).accessibilityLabel("일정 이름").textFieldStyle(.plain).font(TextStyle.title.font).focused($isTitleFocused)
             VStack(alignment: .leading, spacing: 8) {
                 line("종일") { Toggle("종일", isOn: $draft.isAllDay).toggleStyle(.switch).controlSize(.mini).labelsHidden() }
                 line("시작") { DatePicker("시작", selection: startBinding, displayedComponents: parts).labelsHidden() }
@@ -155,8 +155,8 @@ struct EventEditor: View {
                 line("알림") { ReminderPicker(leads: draft.remindBefore, fallback: model.preferences.eventLead) { draft.remindBefore = $0 } }
                 if draft.isNew { line("저장할 곳") { calendarMenu } } else if case .system(let event) = draft.target { line("캘린더") { Text(calendarName(event)).style(.body) } }
                 if draft.calendarID.isEmpty { line("프로젝트") { ProjectMenu(selection: draft.projectID) { draft.projectID = $0 } } }
-                line("장소") { TextField("장소나 회의 링크", text: $draft.location, prompt: .hint("장소나 회의 링크")).fieldBox() }
-                line("메모") { TextField("메모", text: $draft.notes, prompt: .hint("메모"), axis: .vertical).lineLimit(1...6).fieldBox() }
+                line("장소") { TextField("장소나 회의 링크", text: $draft.location, prompt: .hint("장소나 회의 링크")).accessibilityLabel("장소나 회의 링크").fieldBox() }
+                line("메모") { TextField("메모", text: $draft.notes, prompt: .hint("메모"), axis: .vertical).accessibilityLabel("메모").lineLimit(1...6).fieldBox() }
             }
             .disabled(isReadOnly)
             HStack {
@@ -172,7 +172,7 @@ struct EventEditor: View {
         }
         .padding(16)
         .frame(width: 340)
-        .onAppear { if draft.isNew { isTitleFocused = true } }
+        .task { if draft.isNew { isTitleFocused = true } }
         .confirmationDialog(
             question == .delete ? "반복되는 일정입니다. 무엇을 삭제할까요?" : "반복되는 일정입니다. 어디까지 바꿀까요?",
             isPresented: Binding(get: { question != nil }, set: { if !$0 { question = nil } }), presenting: question

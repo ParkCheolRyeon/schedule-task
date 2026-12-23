@@ -101,7 +101,7 @@ struct SearchPalette: View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass").font(.system(size: 16, weight: .semibold)).foregroundStyle(Palette.faint)
-                TextField("스레드, 할 일, 일정, 파일, 코드 찾기", text: $query, prompt: .hint("스레드, 할 일, 일정, 파일, 코드 찾기")).textFieldStyle(.plain).font(Fonts.suit(18, .medium)).focused($isFocused)
+                TextField("스레드, 할 일, 일정, 파일, 코드 찾기", text: $query, prompt: .hint("스레드, 할 일, 일정, 파일, 코드 찾기")).accessibilityLabel("스레드, 할 일, 일정, 파일, 코드 찾기").textFieldStyle(.plain).font(Fonts.suit(18, .medium)).focused($isFocused)
                     .onSubmit { if hits.indices.contains(highlighted) { choose(hits[highlighted]) } }
                     .onKeyPress(.downArrow) { highlighted = min(highlighted + 1, max(0, hits.count - 1)); return .handled }
                     .onKeyPress(.upArrow) { highlighted = max(highlighted - 1, 0); return .handled }

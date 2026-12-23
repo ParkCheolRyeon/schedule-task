@@ -121,7 +121,7 @@ struct FilesScreen: View {
         let stacks = self.stacks
         VStack(spacing: 0) {
             ScreenHeader(title: "파일") {
-                TextField("이름으로 찾기", text: $query, prompt: .hint("이름으로 찾기")).fieldBox().frame(width: 170)
+                TextField("이름으로 찾기", text: $query, prompt: .hint("이름으로 찾기")).accessibilityLabel("이름으로 찾기").fieldBox().frame(width: 170)
                 SegmentPicker(selection: $place, options: [(.all, "전체"), (.local, "이 맥"), (.slack, "슬랙")])
                 Picker("프로젝트", selection: $projectID) {
                     Text("모든 프로젝트").tag(RecordID?.none)

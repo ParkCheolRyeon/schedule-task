@@ -208,7 +208,7 @@ struct LinkedTasks: View {
                     model.select(.task(task.id))
                 }
             }
-            TextField("할 일 추가 (예: 금요일까지 시안 검토)", text: $title, prompt: .hint("할 일 추가 (예: 금요일까지 시안 검토)")).fieldBox().onSubmit(add).padding(.top, 4)
+            TextField("할 일 추가 (예: 금요일까지 시안 검토)", text: $title, prompt: .hint("할 일 추가 (예: 금요일까지 시안 검토)")).accessibilityLabel("할 일 추가 (예: 금요일까지 시안 검토)").fieldBox().onSubmit(add).padding(.top, 4)
         }
     }
 

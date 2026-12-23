@@ -59,7 +59,7 @@ struct CommentBody: View {
                 }
             }
             if isEditing {
-                TextField("메모", text: $draft, prompt: .hint("메모"), axis: .vertical).fieldBox(isFocused: true)
+                TextField("메모", text: $draft, prompt: .hint("메모"), axis: .vertical).accessibilityLabel("메모").fieldBox(isFocused: true)
                 HStack {
                     Button("취소") { isEditing = false }.buttonStyle(SolidButtonStyle())
                     Button("저장") {
@@ -154,7 +154,7 @@ struct Composer: View {
                 SegmentPicker(selection: $goesToSlack, options: [(false, "나만 보는 메모"), (true, "슬랙 답글")])
             }
             HStack(alignment: .bottom, spacing: 8) {
-                TextField(placeholder, text: $text, prompt: .hint(placeholder), axis: .vertical)
+                TextField(placeholder, text: $text, prompt: .hint(placeholder), axis: .vertical).accessibilityLabel(placeholder)
                     .lineLimit(1...8).focused($isFocused).fieldBox(isFocused: isFocused).onSubmit(submit).disabled(isSending)
                 Button(goesToSlack ? "보내기" : "추가", action: submit)
                     .buttonStyle(SolidButtonStyle(kind: .primary))

@@ -18,7 +18,7 @@ struct WelcomeView: View {
             }
             VStack(spacing: 0) {
                 step("person", "내 이름", "공지 글에서 내 몫을 골라낼 때 씁니다.") {
-                    TextField("이름", text: $preferences.myName, prompt: .hint("이름")).fieldBox().frame(width: 150)
+                    TextField("이름", text: $preferences.myName, prompt: .hint("이름")).accessibilityLabel("이름").fieldBox().frame(width: 150)
                 }
                 step("calendar", "캘린더", "맥 캘린더와, 맥에 추가한 Google 계정의 일정을 함께 봅니다.") {
                     switch model.calendars.access {

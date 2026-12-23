@@ -142,7 +142,7 @@ struct TaskDetail: View {
                 }
                 .padding(.leading, 6).frame(height: 28)
             }
-            TextField("단계 추가", text: $step, prompt: .hint("단계 추가")).fieldBox().padding(.top, 4)
+            TextField("단계 추가", text: $step, prompt: .hint("단계 추가")).accessibilityLabel("단계 추가").fieldBox().padding(.top, 4)
                 .onSubmit {
                     let title = step.trimmingCharacters(in: .whitespaces)
                     guard !title.isEmpty else { return }

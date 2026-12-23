@@ -50,6 +50,8 @@ struct TimeGrid: View {
                 .onAppear { scroller.scrollTo(firstVisibleHour, anchor: .top) }
             }
         }
+        // 편집 창이 닫히면 끌어서 고른 자리 표시도 지운다. 남으면 새 일정 위를 덮어 누를 수 없다.
+        .onChange(of: draft == nil) { if draft == nil { drag = nil } }
         .confirmationDialog("반복되는 일정입니다. 어디까지 옮길까요?", isPresented: Binding(get: { pendingMove != nil }, set: { if !$0 { pendingMove = nil } }), presenting: pendingMove) { move in
             Button("이 일정만") { model.move(move.entry, to: move.start, end: move.end, scope: .thisOne) }
             // 시스템 캘린더의 반복 일정은 끌어서 옮길 때 한 회차만 바꾼다.
@@ -198,15 +200,17 @@ struct TimeGrid: View {
             let top = clipped[position].start.timeIntervalSince(day.start) / 3600 * hourHeight
             let height = max(minimum, clipped[position].duration / 3600 * hourHeight)
             let unit = (width - 8) / Double(slot.columns)
+            // 끄는 동안 entry는 새 위치를 가리키므로, 이동량은 늘 원래 일정에서 센다.
+            let origin = entries.first { $0.id == entry.id } ?? entry
             EntryBlock(entry: entry, height: height - 2, isDragging: drag?.entryID == entry.id)
                 .frame(width: max(0, unit * Double(slot.span) - 2), height: height - 2)
                 .overlay(alignment: .bottom) {
                     if entry.isResizable {
                         Color.clear.frame(height: 7).contentShape(.rect).pointerStyle(.frameResize(position: .bottom))
-                            .highPriorityGesture(resizing(entry))
+                            .highPriorityGesture(resizing(origin))
                     }
                 }
-                .gesture(moving(entry, column: width), isEnabled: entry.isMovable)
+                .gesture(moving(origin, column: width), isEnabled: entry.isMovable)
                 .offset(x: gutter + width * Double(index) + 3 + unit * Double(slot.column), y: top + 1)
                 .zIndex(drag?.entryID == entry.id ? 10 : 1)
         }
@@ -235,7 +239,7 @@ struct TimeGrid: View {
             .overlay(alignment: .topLeading) { Text("\(model.clock.time(drag.start)) ~ \(model.clock.time(drag.end))").style(.smallStrong, Palette.accent).monospacedDigit().padding(6) }
             .frame(width: max(0, column - 8), height: height)
             .popover(item: model.closing($draft), arrowEdge: .trailing) { value in
-                EventEditor(draft: value) { draft = nil }.onDisappear { self.drag = nil }
+                EventEditor(draft: value) { draft = nil }
             }
             .offset(x: gutter + column * Double(index) + 3, y: top)
             .zIndex(15)

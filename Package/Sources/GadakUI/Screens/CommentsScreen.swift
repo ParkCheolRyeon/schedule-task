@@ -14,7 +14,7 @@ struct CommentsScreen: View {
         let comments = self.comments
         VStack(spacing: 0) {
             ScreenHeader(title: "댓글", subtitle: "나를 불렀는데 아직 처리하지 않은 글 \(model.commentsForMe.count)개") {
-                TextField("내용으로 찾기", text: $query, prompt: .hint("내용으로 찾기")).fieldBox().frame(width: 180)
+                TextField("내용으로 찾기", text: $query, prompt: .hint("내용으로 찾기")).accessibilityLabel("내용으로 찾기").fieldBox().frame(width: 180)
                 SegmentPicker(selection: $scope, options: [(.forMe, "나를 부른 글"), (.replies, "모든 답글"), (.memos, "내 메모")])
             }
             if comments.isEmpty {

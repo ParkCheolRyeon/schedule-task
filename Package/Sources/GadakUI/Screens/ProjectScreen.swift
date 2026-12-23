@@ -115,7 +115,7 @@ struct ProjectEditor: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(project == nil ? "새 프로젝트" : "프로젝트 고치기").style(.title)
-            TextField("이름", text: $name, prompt: .hint("이름")).fieldBox(isFocused: isFocused).focused($isFocused)
+            TextField("이름", text: $name, prompt: .hint("이름")).accessibilityLabel("이름").focused($isFocused).fieldBox(isFocused: isFocused)
             VStack(alignment: .leading, spacing: 6) {
                 Text("실 색").style(.small, Palette.faint)
                 HStack(spacing: 8) {
@@ -135,7 +135,7 @@ struct ProjectEditor: View {
             }
             VStack(alignment: .leading, spacing: 6) {
                 Text("슬랙 채널 ID").style(.small, Palette.faint)
-                TextField("C로 시작하는 ID (선택)", text: $channel, prompt: .hint("C로 시작하는 ID (선택)")).fieldBox()
+                TextField("C로 시작하는 ID (선택)", text: $channel, prompt: .hint("C로 시작하는 ID (선택)")).accessibilityLabel("C로 시작하는 ID (선택)").fieldBox()
                 Text(channelProblem ?? "슬랙에서 채널 이름을 누르면 정보 창 맨 아래에 있습니다.").style(.small, channelProblem == nil ? Palette.fainter : Palette.signal)
             }
             HStack {
@@ -152,8 +152,8 @@ struct ProjectEditor: View {
             name = project?.name ?? ""
             dye = project?.dye ?? Dye.allCases.first { dye in !model.activeProjects.contains { $0.dye == dye } } ?? .jjok
             channel = project?.slackChannelID ?? ""
-            isFocused = true
         }
+        .task { isFocused = true }
         .confirmationDialog("\(project?.name ?? "") 프로젝트를 삭제할까요?", isPresented: $isConfirmingDelete) {
             Button("프로젝트 삭제", role: .destructive) {
                 close()
