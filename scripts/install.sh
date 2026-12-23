@@ -8,7 +8,7 @@ scripts/build.sh
 if pgrep -f "$target/Contents/MacOS/Gadak" >/dev/null; then
     # 다른 앱 제어 권한을 묻지 않는 방식으로 종료를 부탁한다.
     osascript -l JavaScript -e 'ObjC.import("AppKit"); ObjC.unwrap($.NSRunningApplication.runningApplicationsWithBundleIdentifier("io.github.parkcheolryeon.gadak")).forEach(app => app.terminate)' >/dev/null
-    for _ in {1..20}; do pgrep -f "$target/Contents/MacOS/Gadak" >/dev/null || break; sleep 0.25; done
+    for _ in {1..60}; do pgrep -f "$target/Contents/MacOS/Gadak" >/dev/null || break; sleep 0.25; done
     if pgrep -f "$target/Contents/MacOS/Gadak" >/dev/null; then echo "가닥이 아직 켜져 있습니다. 끄고 다시 실행해 주세요." >&2; exit 1; fi
 fi
 rm -rf "$target"
