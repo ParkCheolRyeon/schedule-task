@@ -163,6 +163,9 @@ struct GadakCommands: Commands {
 
 /// 어디서나 ⌃⌥Space로 여는 입력 패널. 쓰던 앱을 앞에 둔 채로 뜬다.
 public final class QuickPanel: NSPanel {
+    /// 패널 왼쪽 위 모서리
+    private var top = NSPoint.zero
+
     public init() {
         super.init(contentRect: NSRect(x: 0, y: 0, width: 620, height: 64), styleMask: [.nonactivatingPanel, .borderless, .fullSizeContentView], backing: .buffered, defer: true)
         level = .floating
@@ -175,6 +178,14 @@ public final class QuickPanel: NSPanel {
     }
 
     override public var canBecomeKey: Bool { true }
+
+    /// 해석 결과가 나타나 높이가 바뀌어도 입력칸 자리는 그대로 두고 아래로만 늘어난다.
+    override public func setFrame(_ frameRect: NSRect, display flag: Bool) {
+        var frame = frameRect
+        if isVisible { frame.origin = NSPoint(x: top.x, y: top.y - frame.height) }
+        super.setFrame(frame, display: flag)
+    }
+
     override public func cancelOperation(_ sender: Any?) { orderOut(nil) }
 
     override public func resignKey() {
@@ -185,11 +196,12 @@ public final class QuickPanel: NSPanel {
     public func toggle(_ launch: Launch) {
         guard !isVisible else { return orderOut(nil) }
         guard let content = launch.quickPanel(close: { [weak self] in self?.orderOut(nil) }) else { return }
-        let host = NSHostingView(rootView: content)
-        host.sizingOptions = [.preferredContentSize, .intrinsicContentSize]
-        contentView = host
+        let host = NSHostingController(rootView: content)
+        host.sizingOptions = .preferredContentSize
+        contentViewController = host
         if let frame = (NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) } ?? NSScreen.main)?.visibleFrame {
-            setFrameTopLeftPoint(NSPoint(x: frame.midX - 310, y: frame.maxY - frame.height * 0.22))
+            top = NSPoint(x: frame.midX - 310, y: frame.maxY - frame.height * 0.22)
+            setFrameTopLeftPoint(top)
         }
         makeKeyAndOrderFront(nil)
     }
