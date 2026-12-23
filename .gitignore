@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# 빌드 산출물
+/build/
+.build/
+DerivedData/
+*.xcodeproj/
+xcuserdata/
+*.xcresult
+
+# 이 맥에서만 쓰는 서명 설정
+Config/Local.xcconfig
+
+# 개인 업무 데이터는 절대 올리지 않는다 (앱 데이터는 ~/Library/Application Support/Gadak)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.gadak.json
+/seed/
+.env
