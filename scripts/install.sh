@@ -13,5 +13,5 @@ if is_running; then
     if is_running; then echo "가닥이 아직 켜져 있습니다. 끄고 다시 실행해 주세요." >&2; exit 1; fi
 fi
 rm -rf "$target"
-ditto build/Gadak.app "$target"
+mv build/Gadak.app "$target"
 echo "설치했습니다: $target"
